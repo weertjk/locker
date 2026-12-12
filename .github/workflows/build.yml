@@ -12,7 +12,9 @@ jobs:
     - name: Setup MSVC
       uses: ilammy/msvc-dev-cmd@v1
     - name: Compile
-      run: cl locker.cpp /EHsc /link user32.lib gdi32.lib gdiplus.lib ole32.lib urlmon.lib /OUT:locker.exe
+      run: |
+        dir
+        cl *.cpp /EHsc /link user32.lib gdi32.lib gdiplus.lib ole32.lib urlmon.lib /OUT:locker.exe
     - name: Upload EXE
       uses: actions/upload-artifact@v4
       with:
